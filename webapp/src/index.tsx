@@ -104,6 +104,20 @@ function MarkdownPreview({fileInfo}: MarkdownPreviewProps) {
                 .markdown-preview-wrapper code { background: #f6f8fa; padding: 3px 6px; border-radius: 3px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 0.9em; color: #d73a49; border: 1px solid #e1e4e8; }
                 .markdown-preview-wrapper pre { background: #f6f8fa; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 1.2em 0; border: 1px solid #e1e4e8; }
                 .markdown-preview-wrapper pre code { background: none; padding: 0; border: none; color: #24292e; }
+                /* Mattermost's file preview modal applies minimum dimensions to all code elements. */
+                .modal .modal-image .markdown-preview-wrapper code {
+                    display: inline;
+                    min-width: 0;
+                    min-height: 0;
+                    white-space: pre-wrap;
+                    overflow-wrap: anywhere;
+                }
+                .modal .modal-image .markdown-preview-wrapper pre {
+                    display: block;
+                }
+                .modal .modal-image .markdown-preview-wrapper pre code {
+                    white-space: pre;
+                }
                 .markdown-preview-wrapper blockquote { border-left: 5px solid #dfe2e5; padding-left: 1em; margin: 1.2em 0; color: #6a737d; font-style: italic; }
                 .markdown-preview-wrapper a { color: #0366d6; text-decoration: none; }
                 .markdown-preview-wrapper a:hover { text-decoration: underline; }
